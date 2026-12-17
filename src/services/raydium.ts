@@ -10,7 +10,7 @@ export const RAYDIUM_FEES = {
 // Get Solana connection
 const getConnection = (isMainnet: boolean = true) => {
   const endpoint = isMainnet ?
-    "https://mainnet.helius-rpc.com/?api-key=908f61ba-2bc3-4475-a583-e5cac9d8dae8" :
+    RPC_ENDPOINT :
     "https://api.devnet.solana.com";
   return new Connection(endpoint, {
     commitment: 'confirmed',
@@ -85,6 +85,7 @@ import {
   CREATE_CPMM_POOL_FEE_ACC,
 } from '@raydium-io/raydium-sdk-v2';
 import BN from 'bn.js';
+import { RPC_ENDPOINT } from '../config';
 
 // --- Main function to create CPMM pool ---
 export async function createCPMMPool(

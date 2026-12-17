@@ -44,6 +44,7 @@ import {
 } from './metadata';
 
 import { 
+  RPC_ENDPOINT,
   TREASURY_WALLET,
   BASIC_CREATION_FEE,
   ADVANCED_CREATION_FEE,
@@ -134,7 +135,7 @@ const getEndpoint = (isMainnet: boolean = true): string => {
     return "https://api.mainnet-beta.solana.com";
   }
   // Default fallback if nothing else is set
-  return "https://rpc.helius.xyz/?api-key=908f61ba-2bc3-4475-a583-e5cac9d8dae8";
+  return RPC_ENDPOINT;
 };
 
 // Enhanced connection initialization with retries and WebSocket
