@@ -6,7 +6,6 @@ import { useWallet } from '@solana/wallet-adapter-react';
 import { 
   ArrowUpDown, 
   AlertTriangle, 
-  TrendingUp, 
   Droplets,
   Calculator,
   ExternalLink,
@@ -22,11 +21,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { fetchTokenAccountData, getPoolInfo, executeJupiterSwap } from '@/services/raydium';
 import { Connection } from '@solana/web3.js';
+import { RPC_ENDPOINT } from '@/config';
 
 // Local connection function for trading interface
 const getConnection = (isMainnet: boolean = true) => {
   const endpoint = isMainnet ? 
-    "https://mainnet.helius-rpc.com/?api-key=YOUR_HELIUS_API_KEY" : 
+    RPC_ENDPOINT : 
     "https://api.devnet.solana.com";
   
   return new Connection(endpoint, {
@@ -238,7 +238,7 @@ export const TradingInterface: React.FC<TradingInterfaceProps> = ({
         } catch (fetchError) {
           clearTimeout(timeoutId);
           setAmountB('');
-          console.log('Quote fetch failed:', fetchError.message);
+          console.log('Quote fetch failed:', fetchError instanceof Error ? fetchError.message : fetchError);
         }
       } catch (error) {
         console.log('Quote fetch error:', error);
