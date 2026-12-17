@@ -14,3 +14,10 @@ yarn-debug.log*
 yarn-error.log*
 # misc
 *.zip
+
+# keep the documented example env file
+!.env.example
+
+# history-cleanup leftovers
+*.git/
+*.bfg-report/

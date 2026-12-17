@@ -29,21 +29,30 @@ const getEnvBoolean = (value: string | undefined, fallback: boolean): boolean =>
 // Network Configuration
 export const SOLANA_NETWORK = (import.meta.env.VITE_SOLANA_NETWORK || 'mainnet-beta') as WalletAdapterNetwork;
 
-// HARDCODED for debug: Use your Helius endpoint directly
-export const RPC_ENDPOINT = "https://mainnet.helius-rpc.com/?api-key=YOUR_HELIUS_API_KEY";
-export const RPC_WS_ENDPOINT = "wss://mainnet.helius-rpc.com/?api-key=YOUR_HELIUS_API_KEY";
+// RPC endpoints come from the environment, never from source (see .env.example).
+// With nothing set, the app falls back to Solana's public mainnet RPC, which works
+// but is rate-limited: set VITE_HELIUS_API_KEY or VITE_RPC_ENDPOINT in production.
+const HELIUS_API_KEY: string = import.meta.env.VITE_HELIUS_API_KEY || '';
+const PUBLIC_MAINNET_RPC = 'https://api.mainnet-beta.solana.com';
+const HELIUS_RPC_URL = HELIUS_API_KEY ? `https://mainnet.helius-rpc.com/?api-key=${HELIUS_API_KEY}` : '';
+
+export const RPC_ENDPOINT: string = import.meta.env.VITE_RPC_ENDPOINT || HELIUS_RPC_URL || PUBLIC_MAINNET_RPC;
+export const RPC_WS_ENDPOINT: string =
+  import.meta.env.VITE_RPC_WS_ENDPOINT ||
+  (HELIUS_API_KEY ? `wss://mainnet.helius-rpc.com/?api-key=${HELIUS_API_KEY}` : 'wss://api.mainnet-beta.solana.com');
 export const RPC_CONFIG = {
   maxRetries: getEnvNumber(import.meta.env.VITE_RPC_MAX_RETRIES, 3),
   retryDelay: getEnvNumber(import.meta.env.VITE_RPC_RETRY_DELAY, 2000),
 };
 
 // SOLANA ENDPOINTS
-export const SOLANA_RPC_ENDPOINT = "https://mainnet.helius-rpc.com/?api-key=YOUR_HELIUS_API_KEY";
+export const SOLANA_RPC_ENDPOINT = RPC_ENDPOINT;
 
 // Helius API Endpoints
-export const HELIUS_API_URL = "https://mainnet.helius-rpc.com/?api-key=YOUR_HELIUS_API_KEY";
-export const HELIUS_TOKEN_METADATA_URL = "https://api.helius.xyz/v0/transactions/?api-key=YOUR_HELIUS_API_KEY";
-export const HELIUS_ADDRESS_TX_URL = "https://api.helius.xyz/v0/addresses/{address}/transactions/?api-key=YOUR_HELIUS_API_KEY";
+// Helius-only APIs (DAS metadata, enhanced transactions) need VITE_HELIUS_API_KEY.
+export const HELIUS_API_URL = HELIUS_RPC_URL || RPC_ENDPOINT;
+export const HELIUS_TOKEN_METADATA_URL = `https://api.helius.xyz/v0/transactions/?api-key=${HELIUS_API_KEY}`;
+export const HELIUS_ADDRESS_TX_URL = `https://api.helius.xyz/v0/addresses/{address}/transactions/?api-key=${HELIUS_API_KEY}`;
 
 // Treasury Configuration
 export const TREASURY_WALLET = "4yQYkmfmE7hiwauaTHNgHmS8arN1BU6xm4xPoNjcbv75";
